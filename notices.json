@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-30T01:55:00+08:00",
+  "notices": [
+    {
+      "id": "notice-chem-titration-01",
+      "title": "選修化學：酸鹼滴定實驗報告繳交",
+      "category": "academic",
+      "pinned": false,
+      "dueDate": "2027-01-05",
+      "requiresParentSign": false,
+      "summary": "請於截止日前完成酸鹼滴定實驗數據整理、誤差分析與結論，並將報告繳交給化學小老師（實驗紀錄本請同步攜帶）。",
+      "link": "https://classroom.google.com/"
+    },
+    {
+      "id": "notice-chem-room-change-02",
+      "title": "更改教室通知：明日第 3 節化學課改至自然科實驗室二上課",
+      "category": "urgent",
+      "pinned": true,
+      "dueDate": "2026-12-30",
+      "requiresParentSign": false,
+      "summary": "因原教室進行投影設備檢修，明日第 3 節化學課改至自然科實驗室二上課，請同學提早 5 分鐘攜帶實驗衣與護目鏡前往。",
+      "link": "https://www.edu.tw/"
+    },
+    {
+      "id": "notice-fieldtrip-consent-03",
+      "title": "春季校外教學同意書繳交",
+      "category": "",
+      "pinned": false,
+      "dueDate": "2026-02-30",
+      "requiresParentSign": true,
+      "summary": "本次校外教學需填寫同意書並請家長簽名，確切回收日期將待學務處更正後另行公告，請先帶回與家長確認行程。",
+      "link": ""
+    }
+  ]
+}
