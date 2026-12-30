@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-font="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="純前端、Local-First、具專業解讀規則與實務範例的班級佈告欄系統，支援 GitHub Pages 與手機友善閱讀。">
+  <title>班級佈告欄｜智慧分類與截止提醒系統</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5c63'/%3E%3Ctext x='32' y='44' font-size='32' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E5%91%8A%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">告</div>
+        <div class="brand-text">
+          <h1>班級佈告欄</h1>
+          <p class="subtitle">智慧分類・截止倒數邊界提醒・Local-First 靜態部署</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="fontToggleBtn" type="button" class="btn btn-ghost" aria-pressed="false">大字閱讀</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-ghost" aria-pressed="false">墨夜模式</button>
+        <button id="reloadBtn" type="button" class="btn btn-ghost">重新整理</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- 摘要統計列 -->
+    <section id="summaryStrip" class="summary-strip" aria-label="公告摘要統計"></section>
+
+    <!-- 模式切換：即時佈告欄 vs 查看實務範例 -->
+    <section class="toolbar card" aria-label="檢視模式與分類篩選">
+      <div class="mode-switch" role="tablist" aria-label="資料檢視切換">
+        <button id="liveViewBtn" type="button" role="tab" class="tab-btn active" aria-selected="true">
+          即時公告（notices.json）
+        </button>
+        <button id="examplesViewBtn" type="button" role="tab" class="tab-btn" aria-selected="false">
+          查看實務範例（3 組對照）
+        </button>
+      </div>
+
+      <div id="filterBar" class="filter-bar" role="group" aria-label="公告分類篩選">
+        <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">全部公告</button>
+        <button type="button" class="filter-chip" data-filter="urgent" aria-pressed="false">緊急通知</button>
+        <button type="button" class="filter-chip" data-filter="academic" aria-pressed="false">課業／作業</button>
+        <button type="button" class="filter-chip" data-filter="admin" aria-pressed="false">班務／行政</button>
+        <button type="button" class="filter-chip" data-filter="parentSign" aria-pressed="false">需家長簽名</button>
+      </div>
+
+      <div class="meta-bar">
+        <span id="docMetaText" class="meta-pill">載入中…</span>
+        <span id="rulesMetaText" class="meta-pill"></span>
+      </div>
+    </section>
+
+    <!-- 推論依據與規則說明（預設折疊） -->
+    <details id="rulesAccordion" class="card rules-panel">
+      <summary class="rules-summary">
+        <span class="rules-summary-title">推論依據與規則說明（分類、截止提醒邊界與防呆降級）</span>
+        <span class="rules-summary-hint">點此展開</span>
+      </summary>
+      <div id="rulesContent" class="rules-content"></div>
+    </details>
+
+    <!-- 即時佈告欄主區域 -->
+    <section id="liveSection" aria-label="即時班級公告清單">
+      <div id="activeNoticeList" class="notice-list"></div>
+
+      <!-- 已截止歷史區（剩餘 < 0，預設折疊） -->
+      <details id="expiredSection" class="card history-panel hidden">
+        <summary class="history-summary">
+          <span id="expiredSummaryTitle">已截止歷史公告</span>
+          <span class="rules-summary-hint">預設折疊，點此展開</span>
+        </summary>
+        <div id="expiredNoticeList" class="notice-list history-list"></div>
+      </details>
+    </section>
+
+    <!-- 實務範例對照區 -->
+    <section id="examplesSection" class="hidden" aria-label="實務範例對照區">
+      <div class="card examples-intro">
+        <h2>實務範例對照（標準／邊界／例外防呆）</h2>
+        <p>以下 3 組實務案例來自 <code>rules-data.js</code>，展示系統如何同時呈現「原始資料欄位」、「規則推論依據」與「最終安全渲染結果」。</p>
+      </div>
+      <div id="examplesList" class="examples-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>純前端靜態班級佈告欄・資料來源為本專案 <code>notices.json</code>，已讀標記與顯示偏好僅存於本機瀏覽器（Local-First）。</p>
+  </footer>
+
+  <script src="rules-data.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
